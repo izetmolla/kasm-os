@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Grok Build CLI
+Comment=Grok Build terminal agent
+Exec=io.elementary.terminal -e grok
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;

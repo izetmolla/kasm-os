@@ -143,28 +143,52 @@ RUN apt-get update \
     && echo 'kasm-user ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/kasm-user \
     && chmod 0440 /etc/sudoers.d/kasm-user \
     && mkdir -p /etc/docker "$HOME/Desktop" \
-    && if [ -f /usr/share/applications/com.cloudflare.WarpTaskbar.desktop ]; then \
-         cp /usr/share/applications/com.cloudflare.WarpTaskbar.desktop "$HOME/Desktop/cloudflare-warp.desktop"; \
-       else \
-         printf '%s\n' \
-           '[Desktop Entry]' \
-           'Version=1.0' \
-           'Type=Application' \
-           'Name=Cloudflare Zero Trust' \
-           'Comment=Cloudflare One Client' \
-           'Exec=/bin/warp-taskbar' \
-           'Icon=zero-trust-orange' \
-           'Terminal=false' \
-           'Categories=Network;' \
-           > "$HOME/Desktop/cloudflare-warp.desktop"; \
-       fi \
-    && chmod +x "$HOME/Desktop/cloudflare-warp.desktop" \
-    && chown -R 1000:0 "$HOME/Desktop" \
     && node --version \
     && npm --version \
     && docker --version \
     && command -v warp-cli \
     && command -v warp-svc \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /var/tmp/* /tmp/*
+
+COPY cloudflare-warp.desktop /usr/share/applications/com.cloudflare.WarpTaskbar.desktop
+COPY cloudflare-warp.desktop /home/kasm-default-profile/Desktop/cloudflare-warp.desktop
+COPY grok-build.desktop /usr/share/applications/grok-build.desktop
+COPY grok-build.desktop /home/kasm-default-profile/Desktop/grok-build.desktop
+COPY grok-cli.desktop /home/kasm-default-profile/Desktop/grok-cli.desktop
+RUN chmod 644 /usr/share/applications/com.cloudflare.WarpTaskbar.desktop \
+    && chmod 644 /usr/share/applications/grok-build.desktop \
+    && chmod +x /home/kasm-default-profile/Desktop/cloudflare-warp.desktop \
+        /home/kasm-default-profile/Desktop/grok-build.desktop \
+        /home/kasm-default-profile/Desktop/grok-cli.desktop \
+    && chown -R 1000:0 /home/kasm-default-profile/Desktop
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        gnupg \
+    && install -d -m 0755 /etc/apt/keyrings \
+    && curl -4fsSL https://downloads.cursor.com/keys/anysphere.asc | gpg --dearmor -o /etc/apt/keyrings/cursor.gpg \
+    && chmod a+r /etc/apt/keyrings/cursor.gpg \
+    && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/cursor.gpg] https://downloads.cursor.com/aptrepo stable main" \
+        > /etc/apt/sources.list.d/cursor.list \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cursor \
+    && sed -i \
+        -e 's|^Exec=/usr/share/cursor/cursor %F|Exec=/usr/share/cursor/cursor --no-sandbox %F|' \
+        -e 's|^Exec=/usr/share/cursor/cursor --new-window %F|Exec=/usr/share/cursor/cursor --no-sandbox --new-window %F|' \
+        /usr/share/applications/cursor.desktop \
+    && sed -i 's|^Exec=/usr/share/cursor/cursor --open-url %U|Exec=/usr/share/cursor/cursor --no-sandbox --open-url %U|' \
+        /usr/share/applications/cursor-url-handler.desktop \
+    && HOME=/tmp/grok-install GROK_HOME=/tmp/grok-install/.grok \
+        bash -c 'curl -4fsSL https://x.ai/cli/unified/install.sh | bash' \
+    && install -m 0755 "$(readlink -f /tmp/grok-install/.grok/bin/grok)" /usr/local/bin/grok \
+    && rm -rf /tmp/grok-install \
+    && command -v cursor \
+    && command -v grok-build \
+    && grok --version \
+    && su -s /bin/bash kasm-user -c 'HOME=/tmp/cursor-version cursor --version' \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /var/tmp/* /tmp/*
 

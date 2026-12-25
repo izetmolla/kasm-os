@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.2
+Name=Cloudflare One Client
+Comment=Cloudflare Zero Trust client
+Exec=/bin/warp-taskbar
+Icon=zero-trust-orange
+Terminal=false
+StartupNotify=false
+StartupWMClass=warp-taskbar
+Categories=Network;
+DBusActivatable=false

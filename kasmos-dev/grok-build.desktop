@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Grok Build
+Comment=The AI Code Editor.
+Exec=/usr/share/cursor/cursor --no-sandbox %F
+Icon=/usr/share/pixmaps/co.anysphere.cursor.png
+Terminal=false
+StartupNotify=false
+StartupWMClass=Cursor
+Categories=Development;IDE;
+MimeType=application/x-cursor-workspace;

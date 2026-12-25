@@ -1,6 +1,6 @@
 # KasmOS Dev
 
-Custom KasmOS workspace with Visual Studio Code, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and the Cloudflare Zero Trust client.
+Custom KasmOS workspace with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and the Cloudflare Zero Trust client.
 
 Repository: [https://github.com/izetmolla/kasm-os](https://github.com/izetmolla/kasm-os)
 
@@ -20,6 +20,7 @@ This workspace is built for Kasm 1.19.x on `amd64`.
 | --- | --- |
 | Base image | `kasmweb/kasmos-desktop:1.19.0-rolling-weekly` |
 | Visual Studio Code | 1.151.1, with extension `anthropic.claude-code` |
+| Grok Build | 3.36.4 desktop app, plus the `grok` CLI 2.0.25 |
 | Claude Code | 2.1.358 |
 | Claude Desktop | 20.3155.1 |
 | Go | 1.27.5 |
@@ -28,7 +29,7 @@ This workspace is built for Kasm 1.19.x on `amd64`.
 | Docker Engine | 29.10.2, Compose v5.8.1, Buildx |
 | Cloudflare Zero Trust | Cloudflare One Client / WARP 2026.9.3927.0 |
 
-Claude Desktop, Cloudflare One Client, Visual Studio Code, and Claude Code have desktop launchers.
+Grok Build, Grok Build CLI, Claude Desktop, Cloudflare One Client, Visual Studio Code, and Claude Code have desktop launchers. Grok Build is the Cursor desktop app, launched with `--no-sandbox`.
 
 ## Install on another Kasm instance
 
@@ -74,7 +75,7 @@ The source workspace definition is [`workspaces/kasmos-dev/workspace.json`](work
 | --- | --- |
 | Workspace Type | Container |
 | Friendly Name | `KasmOS Dev` |
-| Description | KasmOS desktop with Visual Studio Code, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust. |
+| Description | KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust. |
 | Enabled | True |
 | Docker Image | `izetmolla/kasmos-dev:1.19.0` |
 | Docker Registry | `https://index.docker.io/v1/` |
@@ -105,6 +106,8 @@ docker version
 docker compose version
 warp-cli --version
 claude --version
+cursor --version
+grok --version
 ```
 
 `kasm-user` is in the `docker` group and has passwordless `sudo`.
@@ -118,23 +121,26 @@ warp-cli connect
 
 Or open **Cloudflare One Client** on the desktop and choose **Zero Trust security**.
 
+Open **Grok Build** from the desktop and sign in. From a terminal, `cursor .` opens the current folder and `grok` starts the terminal agent. In a remote session, sign in with `grok login --device-auth`.
+
 ## Build and publish
 
-[`run.sh`](run.sh) builds the image and publishes it to Docker Hub as `izetmolla/kasmos-dev:1.19.0` and `izetmolla/kasmos-dev:latest`.
+[`run.sh`](run.sh) builds the image in an amd64 `docker:cli` buildbox and publishes it to Docker Hub as `izetmolla/kasmos-dev:1.19.0` and `izetmolla/kasmos-dev:latest`.
 
-The image must be built on the Kasm Docker daemon, not on the outer host Docker daemon. On this linuxserver Kasm install that daemon is inside the `kasm` container.
+The workstation only copies the build files and starts the remote job. The buildbox runs on the amd64 host, builds with that host's Docker daemon, and pushes to Docker Hub from there.
 
 ```bash
 docker login
-docker exec kasm docker login
 ./run.sh
 ```
 
-From this lab workstation, run the same script against the Kasm host:
+On an Apple Silicon workstation, `./run.sh` uses `BUILD_HOST=root@192.168.200.200` by default. Override the build host when needed:
 
 ```bash
-SSH_HOST=root@192.168.200.200 ./run.sh
+BUILD_HOST=root@192.168.200.200 ./run.sh
 ```
+
+After the push, the script pulls the published image into the Kasm Docker daemon and tags it `kasmos-dev:1.19.0` for this lab workspace.
 
 Useful variants:
 
@@ -142,6 +148,8 @@ Useful variants:
 ./run.sh build
 ./run.sh push
 ```
+
+`./run.sh push` expects the image to already exist on the build host from a previous `./run.sh build`.
 
 Keep the Kasm agent image prune mode off while the custom image is unregistered. Aggressive prune deletes local images that are not registered workspaces.
 

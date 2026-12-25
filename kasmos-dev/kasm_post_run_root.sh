@@ -17,6 +17,14 @@ start_dockerd() {
   echo "dockerd did not become ready" >&2
 }
 
+start_dbus() {
+  if [ -S /run/dbus/system_bus_socket ]; then
+    return 0
+  fi
+  mkdir -p /run/dbus
+  dbus-daemon --system --fork || true
+}
+
 start_warp() {
   if pgrep -x warp-svc >/dev/null 2>&1; then
     return 0
@@ -28,5 +36,6 @@ start_warp() {
   fi
 }
 
+start_dbus
 start_dockerd
 start_warp

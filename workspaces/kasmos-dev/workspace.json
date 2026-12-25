@@ -1,5 +1,5 @@
 {
-  "description": "KasmOS desktop with Visual Studio Code, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.",
+  "description": "KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.",
   "docker_registry": "https://index.docker.io/v1/",
   "image_src": "kasmos-dev.png",
   "categories": [
@@ -20,8 +20,8 @@
     {
       "version": "1.19.x",
       "image": "izetmolla/kasmos-dev:1.19.0",
-      "uncompressed_size_mb": 12422
+      "uncompressed_size_mb": 13492
     }
   ],
-  "sha": "9f7617750da806af9ff75646e58542a24b7fdd32"
+  "sha": "1c103de103863057e787f5bfe6bf6c998e302f69"
 }

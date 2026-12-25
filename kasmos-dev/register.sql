@@ -10,7 +10,7 @@ INSERT INTO images (
 )
 SELECT
   8,
-  'KasmOS desktop with Visual Studio Code, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.',
+  'KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.',
   NULL,
   NULL,
   NULL,
@@ -39,7 +39,7 @@ SELECT
   false,
   image_type,
   cpu_allocation_method,
-  13025041840,
+  14147380359,
   launch_config,
   is_remote_app,
   session_banner_force_disabled,
