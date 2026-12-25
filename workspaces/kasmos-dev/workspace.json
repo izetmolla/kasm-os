@@ -1,0 +1,27 @@
+{
+  "description": "KasmOS desktop with Visual Studio Code, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.",
+  "docker_registry": "https://index.docker.io/v1/",
+  "image_src": "kasmos-dev.png",
+  "categories": [
+    "Desktop",
+    "Development"
+  ],
+  "notes": "Launch with Docker Run Config {\"privileged\":true}. Docker and Cloudflare Zero Trust need privileged mode. Set cores and memory to the agent host totals to give the workspace the full machine.",
+  "friendly_name": "KasmOS Dev",
+  "architecture": [
+    "amd64"
+  ],
+  "cores": 8,
+  "memory": 31968,
+  "run_config": {
+    "privileged": true
+  },
+  "compatibility": [
+    {
+      "version": "1.19.x",
+      "image": "izetmolla/kasmos-dev:1.19.0",
+      "uncompressed_size_mb": 12422
+    }
+  ],
+  "sha": "9f7617750da806af9ff75646e58542a24b7fdd32"
+}
