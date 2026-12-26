@@ -17,6 +17,8 @@ services:
       - /run/udev/data:/run/udev/data #optional
       - /opt/softwares/qbittorrent/downloads:/shared/utorrent/downloads
       - /opt/softwares/jellyfin:/shared/jellyfin
+      # Same path on both sides: workspaces mount it from inside this container.
+      - /mnt/HDD1/shared:/mnt/HDD1/shared
     # ports:
     #   - 127.0.0.1:3000:3000
     #   - 443:443

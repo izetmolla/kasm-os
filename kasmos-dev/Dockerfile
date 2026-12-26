@@ -192,6 +192,21 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /var/tmp/* /tmp/*
 
+# Prism Download Manager. The .deb registers its Chrome native messaging host, and
+# the managed policy makes Chrome install the extension from the Chrome Web Store.
+ARG PRISM_VERSION=1.4.4
+ARG PRISM_SHA256=31589b9c5cfb40ff5018dada842769b7fa38751a9c4606277cc040b1578b587b
+RUN curl -4fsSL "https://github.com/FortoGraphy/prism-download-manager/releases/download/v${PRISM_VERSION}/Prism_${PRISM_VERSION}_amd64.deb" -o /tmp/prism.deb \
+    && echo "${PRISM_SHA256}  /tmp/prism.deb" | sha256sum -c - \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/prism.deb \
+    && test -f /etc/opt/chrome/native-messaging-hosts/dev.prism.host.json \
+    && install -m 0755 -o 1000 -g 0 /usr/share/applications/Prism.desktop /home/kasm-default-profile/Desktop/prism.desktop \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /var/tmp/* /tmp/*
+COPY prism-extension-policy.json /etc/opt/chrome/policies/managed/prism-extension.json
+RUN chmod 644 /etc/opt/chrome/policies/managed/prism-extension.json
+
 COPY daemon.json /etc/docker/daemon.json
 COPY custom_startup.sh /dockerstartup/custom_startup.sh
 COPY kasm_post_run_root.sh /dockerstartup/kasm_post_run_root.sh

@@ -1,12 +1,12 @@
 {
-  "description": "KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.",
+  "description": "KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, Cloudflare Zero Trust, and Prism Download Manager.",
   "docker_registry": "https://index.docker.io/v1/",
   "image_src": "kasmos-dev.png",
   "categories": [
     "Desktop",
     "Development"
   ],
-  "notes": "Launch with Docker Run Config {\"privileged\":true}. Docker and Cloudflare Zero Trust need privileged mode. Set cores and memory to the agent host totals to give the workspace the full machine.",
+  "notes": "Needs privileged mode and the folder /mnt/HDD1/shared on the Kasm agent, which is mounted at /shared. Docker and Cloudflare Zero Trust need privileged mode. Set cores and memory to the agent host totals to give the workspace the full machine.",
   "friendly_name": "KasmOS Dev",
   "architecture": [
     "amd64"
@@ -14,7 +14,14 @@
   "cores": 8,
   "memory": 31968,
   "run_config": {
-    "privileged": true
+    "privileged": true,
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/mnt/HDD1/shared",
+        "Target": "/shared"
+      }
+    ]
   },
   "compatibility": [
     {
@@ -23,5 +30,5 @@
       "uncompressed_size_mb": 13492
     }
   ],
-  "sha": "1c103de103863057e787f5bfe6bf6c998e302f69"
+  "sha": "33dbc7b62cbf17fd7b6c34ad8970e3714f6376ac"
 }

@@ -10,7 +10,7 @@ INSERT INTO images (
 )
 SELECT
   8,
-  'KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, and Cloudflare Zero Trust.',
+  'KasmOS desktop with Visual Studio Code, Grok Build, Claude Code, Claude Desktop, Go, Rust, Node.js, Docker, Cloudflare Zero Trust, and Prism Download Manager.',
   NULL,
   NULL,
   NULL,
@@ -22,7 +22,7 @@ SELECT
   'kasmos-dev:1.19.0',
   x_res,
   y_res,
-  '{"privileged":true}'::json,
+  '{"privileged":true,"mounts":[{"Type":"bind","Source":"/mnt/HDD1/shared","Target":"/shared"}]}'::json,
   volume_mappings,
   '/profiles/kasmos-dev/{username}/',
   restrict_to_network,
